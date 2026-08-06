@@ -37,7 +37,7 @@ class SettingsPage extends StatelessWidget {
       appBar: AppBar(
         flexibleSpace: ClipRRect(
           child: BackdropFilter(
-            filter: ImageFilter.blur(sigmaX: 24, sigmaY: 24),
+            filter: ImageFilter.blur(sigmaX: 10, sigmaY: 10),
             child: Container(
               decoration: BoxDecoration(
                 gradient: LinearGradient(
@@ -133,6 +133,7 @@ class SettingsPage extends StatelessWidget {
                           child: Material(
                             color: Colors.transparent,
                             child: GlassContainer(
+                              isPopup: true,
                               child: Column(
                                 mainAxisSize: MainAxisSize.min,
                                 children: [

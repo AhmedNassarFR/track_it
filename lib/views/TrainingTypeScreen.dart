@@ -262,117 +262,114 @@ class _CategoryGridTile extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return GestureDetector(
-      onTap: onTap,
-      onLongPress: onLongPress,
-      child: ClipRRect(
-        borderRadius: BorderRadius.circular(18),
-        child: BackdropFilter(
-          filter: ui.ImageFilter.blur(sigmaX: 12, sigmaY: 12),
-          child: Container(
-            decoration: BoxDecoration(
-              color: AppColors.glassFill,
-              borderRadius: BorderRadius.circular(18),
-              border: Border.all(color: AppColors.glassBorder),
-            ),
-            padding: const EdgeInsets.all(16),
-            child: isListView
-                ? Row(
-                    children: [
-                      // Drag handle on the left
-                      if (showDragHandle) ...[
-                        Icon(
-                          Icons.drag_indicator_rounded,
-                          color: AppColors.textTertiary,
-                          size: 20,
-                        ),
-                        const SizedBox(width: 10),
-                      ],
-                      // Icon container
-                      Container(
-                        padding: const EdgeInsets.all(10),
-                        decoration: BoxDecoration(
-                          color: AppColors.accentFill,
-                          borderRadius: BorderRadius.circular(12),
-                          border: Border.all(color: AppColors.accentBorder),
-                        ),
-                        child: _buildIcon(),
-                      ),
-                      const SizedBox(width: 16),
-                      // Name and count
-                      Expanded(
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          mainAxisAlignment: MainAxisAlignment.center,
-                          children: [
-                            Text(
-                              name,
-                              style: const TextStyle(
-                                color: AppColors.white,
-                                fontSize: 16,
-                                fontWeight: FontWeight.w700,
-                                letterSpacing: 0.3,
-                              ),
-                              maxLines: 1,
-                              overflow: TextOverflow.ellipsis,
-                            ),
-                            const SizedBox(height: 4),
-                            Text(
-                              '$count exercise${count == 1 ? '' : 's'}',
-                              style: TextStyle(
-                                  color: AppColors.textTertiary, fontSize: 12),
-                            ),
-                          ],
-                        ),
-                      ),
-                      // Chevron arrow on the right
+    return RepaintBoundary(
+      child: GestureDetector(
+        onTap: onTap,
+        onLongPress: onLongPress,
+        child: Container(
+          decoration: BoxDecoration(
+            color: AppColors.glassFill,
+            borderRadius: BorderRadius.circular(18),
+            border: Border.all(color: AppColors.glassBorder),
+          ),
+          padding: const EdgeInsets.all(16),
+          child: isListView
+              ? Row(
+                  children: [
+                    // Drag handle on the left
+                    if (showDragHandle) ...[
                       Icon(
-                        Icons.chevron_right_rounded,
+                        Icons.drag_indicator_rounded,
                         color: AppColors.textTertiary,
-                        size: 22,
+                        size: 20,
                       ),
+                      const SizedBox(width: 10),
                     ],
-                  )
-                : Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Row(
+                    // Icon container
+                    Container(
+                      padding: const EdgeInsets.all(10),
+                      decoration: BoxDecoration(
+                        color: AppColors.accentFill,
+                        borderRadius: BorderRadius.circular(12),
+                        border: Border.all(color: AppColors.accentBorder),
+                      ),
+                      child: _buildIcon(),
+                    ),
+                    const SizedBox(width: 16),
+                    // Name and count
+                    Expanded(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        mainAxisAlignment: MainAxisAlignment.center,
                         children: [
-                          Container(
-                            padding: const EdgeInsets.all(10),
-                            decoration: BoxDecoration(
-                              color: AppColors.accentFill,
-                              borderRadius: BorderRadius.circular(12),
-                              border: Border.all(color: AppColors.accentBorder),
+                          Text(
+                            name,
+                            style: const TextStyle(
+                              color: AppColors.white,
+                              fontSize: 16,
+                              fontWeight: FontWeight.w700,
+                              letterSpacing: 0.3,
                             ),
-                            child: _buildIcon(),
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
                           ),
-                          const Spacer(),
+                          const SizedBox(height: 4),
+                          Text(
+                            '$count exercise${count == 1 ? '' : 's'}',
+                            style: TextStyle(
+                                color: AppColors.textTertiary, fontSize: 12),
+                          ),
                         ],
                       ),
-                      const Spacer(),
-                      Text(
-                        name,
-                        style: const TextStyle(
-                          color: AppColors.white,
-                          fontSize: 16,
-                          fontWeight: FontWeight.w700,
-                          letterSpacing: 0.3,
+                    ),
+                    // Chevron arrow on the right
+                    Icon(
+                      Icons.chevron_right_rounded,
+                      color: AppColors.textTertiary,
+                      size: 22,
+                    ),
+                  ],
+                )
+              : Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Row(
+                      children: [
+                        Container(
+                          padding: const EdgeInsets.all(10),
+                          decoration: BoxDecoration(
+                            color: AppColors.accentFill,
+                            borderRadius: BorderRadius.circular(12),
+                            border: Border.all(color: AppColors.accentBorder),
+                          ),
+                          child: _buildIcon(),
                         ),
-                        maxLines: 1,
-                        overflow: TextOverflow.ellipsis,
+                        const Spacer(),
+                      ],
+                    ),
+                    const Spacer(),
+                    Text(
+                      name,
+                      style: const TextStyle(
+                        color: AppColors.white,
+                        fontSize: 16,
+                        fontWeight: FontWeight.w700,
+                        letterSpacing: 0.3,
                       ),
-                      const SizedBox(height: 4),
-                      Text(
-                        '$count exercise${count == 1 ? '' : 's'}',
-                        style: TextStyle(
-                            color: AppColors.textTertiary, fontSize: 12),
-                      ),
-                    ],
-                  ),
-          ),
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                    ),
+                    const SizedBox(height: 4),
+                    Text(
+                      '$count exercise${count == 1 ? '' : 's'}',
+                      style: TextStyle(
+                          color: AppColors.textTertiary, fontSize: 12),
+                    ),
+                  ],
+                ),
         ),
       ),
     );
   }
+
 }

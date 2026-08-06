@@ -48,6 +48,7 @@ class _EditWeightScreenState extends State<EditWeightScreen> {
           child: Material(
             color: Colors.transparent,
             child: GlassContainer(
+              isPopup: true,
               child: Column(
                 mainAxisSize: MainAxisSize.min,
                 children: [
@@ -206,6 +207,7 @@ class _EditTrainingDetailsScreenState
           child: Material(
             color: Colors.transparent,
             child: GlassContainer(
+              isPopup: true,
               child: Column(
                 mainAxisSize: MainAxisSize.min,
                 children: [

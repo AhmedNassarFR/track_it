@@ -32,6 +32,7 @@ class _AddCategoryDialogState extends State<AddCategoryDialog> {
           child: Material(
             color: Colors.transparent,
             child: GlassContainer(
+              isPopup: true,
               child: Column(
                 mainAxisSize: MainAxisSize.min,
                 children: [
@@ -123,6 +124,7 @@ class _EditCategoryDialogState extends State<EditCategoryDialog> {
           child: Material(
             color: Colors.transparent,
             child: GlassContainer(
+              isPopup: true,
               child: Column(
                 mainAxisSize: MainAxisSize.min,
                 children: [
@@ -200,6 +202,7 @@ class CategoryOptionsDialog extends StatelessWidget {
         child: Material(
           color: Colors.transparent,
           child: GlassContainer(
+            isPopup: true,
             child: Column(
               mainAxisSize: MainAxisSize.min,
               children: [
@@ -350,6 +353,7 @@ class _DeleteConfirmDialog extends StatelessWidget {
         child: Material(
           color: Colors.transparent,
           child: GlassContainer(
+            isPopup: true,
             child: Column(
               mainAxisSize: MainAxisSize.min,
               children: [

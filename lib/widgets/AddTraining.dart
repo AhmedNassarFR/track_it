@@ -96,6 +96,7 @@ class _AddTrainingScreenState extends State<AddTrainingScreen> {
               onDoubleTap: _triggerFeedback,
               behavior: HitTestBehavior.opaque,
               child: GlassContainer(
+                isPopup: true,
                 child: Column(
                 mainAxisSize: MainAxisSize.min,
                 children: [

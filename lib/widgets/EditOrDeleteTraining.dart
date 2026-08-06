@@ -20,6 +20,7 @@ class EditOrDeleteTraining extends StatelessWidget {
         child: Material(
           color: Colors.transparent,
           child: GlassContainer(
+            isPopup: true,
             child: Column(
               mainAxisSize: MainAxisSize.min,
               children: [

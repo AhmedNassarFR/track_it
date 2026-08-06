@@ -15,11 +15,13 @@ abstract class AppColors {
   static const accentPurple = Color(0xff7B2FFF);
   static const accentPink = Color(0xffFF2D87);
 
-  static Color glassFill = Colors.white.withOpacity(0.08);
-  static Color glassBorder = Colors.white.withOpacity(0.15);
-  static Color glassHighlight = Colors.white.withOpacity(0.05);
+  static Color glassFill = Colors.white.withValues(alpha: 0.08);
+  static Color glassBorder = Colors.white.withValues(alpha: 0.15);
+  static Color glassHighlight = Colors.white.withValues(alpha: 0.05);
+  static Color popupFill = const Color(0xf4141424);
 
-  static Color textSecondary = Colors.white.withOpacity(0.60);
+  static Color textSecondary = Colors.white.withValues(alpha: 0.60);
+
   static Color textTertiary = Colors.white.withOpacity(0.35);
 
   static const accentGradient = LinearGradient(

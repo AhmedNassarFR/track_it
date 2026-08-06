@@ -1,6 +1,7 @@
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
-import 'package:get/get_navigation/src/root/get_material_app.dart';
+import 'package:flutter_displaymode/flutter_displaymode.dart';
+import 'package:get/get.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:track_it/services/firebase_service.dart';
 import 'package:track_it/views/HomePage.dart';
@@ -16,6 +17,11 @@ List<TrainingModel> trainingList = [];
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
+  try {
+    await FlutterDisplayMode.setHighRefreshRate();
+  } catch (e) {
+    debugPrint('High refresh rate setup error: $e');
+  }
   sharedPreferences = await SharedPreferences.getInstance();
   await FirebaseService.initialize();
 
@@ -30,6 +36,8 @@ class MyApp extends StatelessWidget {
     return GetMaterialApp(
       debugShowCheckedModeBanner: false,
       title: 'Track It',
+      defaultTransition: Transition.cupertino,
+      transitionDuration: const Duration(milliseconds: 250),
       theme: ThemeData(
         useMaterial3: true,
         colorScheme: ColorScheme.fromSeed(

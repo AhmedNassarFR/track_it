@@ -48,7 +48,7 @@ class _HomePageState extends State<HomePage> {
       appBar: AppBar(
         flexibleSpace: ClipRRect(
           child: BackdropFilter(
-            filter: ui.ImageFilter.blur(sigmaX: 24, sigmaY: 24),
+            filter: ui.ImageFilter.blur(sigmaX: 10, sigmaY: 10),
             child: Container(
               decoration: BoxDecoration(
                 gradient: LinearGradient(
@@ -145,7 +145,7 @@ class _HomePageState extends State<HomePage> {
       ),
       bottomNavigationBar: ClipRRect(
         child: BackdropFilter(
-          filter: ui.ImageFilter.blur(sigmaX: 24, sigmaY: 24),
+          filter: ui.ImageFilter.blur(sigmaX: 10, sigmaY: 10),
           child: Container(
             decoration: BoxDecoration(
               color: AppColors.darkerGrey.withOpacity(0.7),
@@ -190,10 +190,13 @@ class _HomePageState extends State<HomePage> {
         ),
       ),
       backgroundColor: AppColors.darkerGrey,
-      body: IndexedStack(
-        index: myIndex,
-        children: widgetList,
+      body: RepaintBoundary(
+        child: IndexedStack(
+          index: myIndex,
+          children: widgetList,
+        ),
       ),
     );
   }
 }
+
